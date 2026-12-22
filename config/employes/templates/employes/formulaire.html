@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="max-w-2xl mx-auto p-6">
+        <h1 class="text-3xl font-bold mb-4">Formulaire employé</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% for champ in form %}
+            <div class="mb-3">
+                {{ champ }}
+                {% for erreur in champ.errors %}
+                <p class="text-error text-sm">{{ erreur }}</p>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="/" class="btn">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>
